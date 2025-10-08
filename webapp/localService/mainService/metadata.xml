@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="4.0" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+    <edmx:Reference Uri="https://sap.github.io/odata-vocabularies/vocabularies/Common.xml">
+        <edmx:Include Alias="Common" Namespace="com.sap.vocabularies.Common.v1"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="https://oasis-tcs.github.io/odata-vocabularies/vocabularies/Org.OData.Core.V1.xml">
+        <edmx:Include Alias="Core" Namespace="Org.OData.Core.V1"/>
+    </edmx:Reference>
+    <edmx:DataServices>
+        <Schema Namespace="SalesService" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+            <Annotation Term="Core.Links">
+                <Collection>
+                    <Record>
+                        <PropertyValue Property="rel" String="author"/>
+                        <PropertyValue Property="href" String="https://cap.cloud.sap"/>
+                    </Record>
+                </Collection>
+            </Annotation>
+            <EntityContainer Name="EntityContainer">
+                <EntitySet Name="SalesOrders" EntityType="SalesService.SalesOrders">
+                    <NavigationPropertyBinding Path="items" Target="SalesOrderItem"/>
+                </EntitySet>
+                <EntitySet Name="SalesOrderItem" EntityType="SalesService.SalesOrderItem">
+                    <NavigationPropertyBinding Path="parent" Target="SalesOrders"/>
+                </EntitySet>
+                <ActionImport Name="CreateSalesOrders" Action="SalesService.CreateSalesOrders"/>
+            </EntityContainer>
+            <EntityType Name="SalesOrders">
+                <Key>
+                    <PropertyRef Name="ID"/>
+                </Key>
+                <Property Name="ID" Type="Edm.Guid" Nullable="false"/>
+                <Property Name="SalesOrderType" Type="Edm.String"/>
+                <Property Name="SalesOrganization" Type="Edm.String"/>
+                <Property Name="DistributionChannel" Type="Edm.String"/>
+                <Property Name="Division" Type="Edm.String"/>
+                <Property Name="SoldToParty" Type="Edm.String"/>
+                <Property Name="Status" Type="Edm.String"/>
+                <Property Name="RequestedDeliveryDate" Type="Edm.DateTimeOffset"/>
+                <Property Name="PurchaseOrderByCustomer" Type="Edm.String"/>
+                <Property Name="SO_Error" Type="Edm.String"/>
+                <Property Name="S4HANA_SONo" Type="Edm.String"/>
+                <NavigationProperty Name="items" Type="Collection(SalesService.SalesOrderItem)" Partner="parent">
+                    <OnDelete Action="Cascade"/>
+                </NavigationProperty>
+            </EntityType>
+            <EntityType Name="SalesOrderItem">
+                <Key>
+                    <PropertyRef Name="ID"/>
+                </Key>
+                <Property Name="ID" Type="Edm.Guid" Nullable="false"/>
+                <NavigationProperty Name="parent" Type="SalesService.SalesOrders" Partner="items">
+                    <ReferentialConstraint Property="parent_ID" ReferencedProperty="ID"/>
+                </NavigationProperty>
+                <Property Name="parent_ID" Type="Edm.Guid"/>
+                <Property Name="Material" Type="Edm.String" MaxLength="20"/>
+                <Property Name="RequestedQuantity" Type="Edm.String" MaxLength="20"/>
+                <Property Name="ProductionPlant" Type="Edm.String"/>
+                <Property Name="SalesOrderItem" Type="Edm.String"/>
+            </EntityType>
+            <Action Name="CreateSalesOrders" IsBound="false">
+                <ReturnType Type="Edm.String"/>
+            </Action>
+            <Annotations Target="SalesService.SalesOrders/ID">
+                <Annotation Term="Core.ComputedDefaultValue" Bool="true"/>
+            </Annotations>
+            <Annotations Target="SalesService.SalesOrderItem/ID">
+                <Annotation Term="Core.ComputedDefaultValue" Bool="true"/>
+            </Annotations>
+        </Schema>
+    </edmx:DataServices>
+</edmx:Edmx>
