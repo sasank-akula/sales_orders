@@ -7,6 +7,7 @@ sap.ui.define([
     return Controller.extend("com.sales.salesorders.controller.Main", {
         onInit() {
         },
+    
         onFilterSelect: function (oEvent) {
             const oSelectedTab = oEvent.getParameter("item");
             const sKey = oSelectedTab.getKey();
@@ -30,7 +31,6 @@ sap.ui.define([
             var oTable = this.byId("idSalesOrdersTable");
             var oBinding = oTable.getBinding("items");
             oBinding.filter(aFilters);
-
         }
     });
 });

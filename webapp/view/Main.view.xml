@@ -14,7 +14,7 @@
                 id="_IDGenIconTabFilter1"
                 design="Horizontal"
                 showAll="true"
-                count="{/SalesOrders/$count}"
+                count="{/LatestSalesOrders/$count}"
                 text="{i18n>iconTab.orders}"
                 key="All" />
 
@@ -25,7 +25,7 @@
                 design="Horizontal"
                 icon="sap-icon://accept"
                 iconColor="Positive"
-                count="{ path: '/SalesOrders/$count', parameters:{ $filter:'Status eq \'SuccessfullyCreated\'' } }"
+                count="{ path: '/LatestSalesOrders/$count', parameters:{ $filter:'Status eq \'SuccessfullyCreated\'' } }"
                 text="{i18n>iconTab.success}"
                 key="Created" />
 
@@ -34,7 +34,7 @@
                 design="Horizontal"
                 icon="sap-icon://in-progress"
                 iconColor="Tile"
-                count="{ path: '/SalesOrders/$count', parameters:{ $filter:'Status eq \'Processing\'' } }"
+                count="{ path: '/LatestSalesOrders/$count', parameters:{ $filter:'Status eq \'Processing\'' } }"
                 text="{i18n>iconTab.processing}"
                 key="Processing" />
 
@@ -43,7 +43,7 @@
                 design="Horizontal"
                 icon="sap-icon://pending"
                 iconColor="Critical"
-                count="{ path: '/SalesOrders/$count', parameters:{ $filter:'Status eq \'Yet to be processed\'' } }"
+                count="{ path: '/LatestSalesOrders/$count', parameters:{ $filter:'Status eq \'Yet to be processed\'' } }"
                 text="{i18n>iconTab.pending}"
                 key="Processed" />
 
@@ -52,7 +52,7 @@
                 design="Horizontal"
                 icon="sap-icon://error"
                 iconColor="Negative"
-                count="{ path: '/SalesOrders/$count', parameters:{ $filter:'Status eq \'Error\'' } }"
+                count="{ path: '/LatestSalesOrders/$count', parameters:{ $filter:'Status eq \'Error\'' } }"
                 text="{i18n>iconTab.error}"
                 key="Error" />
         </items>
@@ -61,7 +61,7 @@
             <Table
                 id="idSalesOrdersTable"
                 inset="false"
-                items="{ path: '/SalesOrders' }">
+                items="{ path: '/LatestSalesOrders' }">
 
                 <headerToolbar>
                     <Toolbar id="_IDGenToolbar">
@@ -100,6 +100,7 @@
                     <Column id="_IDGenColumn9" minScreenWidth="Desktop" demandPopin="true" hAlign="Center">
                         <Text id="_IDGenText10" text="{i18n>column.s4hanaSoNo}" />
                     </Column>
+                    
                 </columns>
 
                 <items>
